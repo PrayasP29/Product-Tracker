@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Modern Dark Futuristic Dashboard Theme (React + Vite Aesthetic)
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-main: #020617;
+  --bg-surface: #0f172a;
+  --bg-glass: rgba(15, 23, 42, 0.6);
+  --bg-glass-hover: rgba(30, 41, 59, 0.8);
+  
+  /* Neon Accents */
+  --accent-blue: #61dafb;
+  --accent-purple: #7c3aed;
+  --accent-indigo: #6366f1;
+  --gradient-btn: linear-gradient(135deg, var(--accent-purple), var(--accent-indigo), var(--accent-blue));
+  
+  /* Text Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  /* Borders & Glows */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-glow-blue: rgba(97, 218, 251, 0.5);
+  --border-glow-purple: rgba(124, 58, 237, 0.5);
+  
+  /* Sizing & Transitions */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset & Typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(97, 218, 251, 0.08), transparent 25%);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+  padding: 2rem;
+}
+
+/* ==========================================================================
+   Main Dashboard Container
+   ========================================================================== */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.5), 
+    0 2px 4px -1px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(124, 58, 237, 0.05);
+}
+
+/* ==========================================================================
+   Product Form (.product-form)
+   ========================================================================== */
+.product-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: rgba(2, 6, 23, 0.4);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 2rem;
+  align-items: flex-end;
+}
+
+.product-form input {
+  flex: 1 1 150px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.product-form input::placeholder {
+  color: var(--text-muted);
+}
+
+.product-form input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 12px var(--border-glow-blue);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+/* ==========================================================================
+   Add Product Button (.add-button)
+   ========================================================================== */
+.add-button {
+  flex: 0 1 auto;
+  background: var(--gradient-btn);
+  background-size: 200% auto;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+}
+
+.add-button:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--border-glow-purple);
+}
+
+.add-button:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Search Bar (.search-bar)
+   ========================================================================== */
+.search-bar {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  outline: none;
+  /* Inline SVG for search icon to keep it pure CSS */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.75rem center;
+}
+
+.search-bar:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 15px var(--border-glow-purple);
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+/* ==========================================================================
+   Table Container & Product Table
+   ========================================================================== */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: rgba(2, 6, 23, 0.3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* Scrollbar styling for a cleaner look */
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-indigo) var(--bg-surface);
+}
+
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+.table-container::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.table-container::-webkit-scrollbar-thumb {
+  background-color: var(--accent-indigo);
+  border-radius: var(--radius-md);
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.product-table th,
+.product-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.product-table th {
+  position: sticky;
+  top: 0;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(4px);
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  z-index: 10;
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+.product-table tr {
+  transition: var(--transition-smooth);
+}
+
+.product-table tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.product-table tbody tr:hover {
+  background-color: var(--bg-glass-hover);
+  box-shadow: inset 2px 0 0 var(--accent-blue);
+  /* Subtle row text glow on hover */
+  text-shadow: 0 0 8px rgba(248, 250, 252, 0.3);
+}
+
+.product-table td {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+  
+  .dashboard-container {
+    padding: 1.5rem;
+  }
+  
+  .product-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .product-form input,
+  .add-button {
+    width: 100%;
+    flex: none;
+  }
+  
+  .search-bar {
+    max-width: 100%;
+  }
+}
